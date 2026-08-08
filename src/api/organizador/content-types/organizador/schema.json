@@ -1,0 +1,25 @@
+{
+  "kind": "collectionType",
+  "collectionName": "organizadors",
+  "info": {
+    "singularName": "organizador",
+    "pluralName": "organizadors",
+    "displayName": "Organizador"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "nome": {
+      "type": "string",
+      "required": true
+    },
+    "contacto": {
+      "type": "string"
+    },
+    "descricao": {
+      "type": "text"
+    }
+  }
+}

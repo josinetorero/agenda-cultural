@@ -1,0 +1,64 @@
+{
+  "kind": "collectionType",
+  "collectionName": "eventos",
+  "info": {
+    "singularName": "evento",
+    "pluralName": "eventos",
+    "displayName": "Evento"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "titulo": {
+      "type": "string",
+      "required": true
+    },
+    "descricao": {
+      "type": "text"
+    },
+    "data": {
+      "type": "date"
+    },
+    "hora": {
+      "type": "time"
+    },
+    "preco": {
+      "type": "decimal"
+    },
+    "imagem": {
+      "type": "media",
+      "multiple": true,
+      "allowedTypes": [
+        "images",
+        "files",
+        "videos",
+        "audios"
+      ]
+    },
+    "categoria": {
+      "type": "relation",
+      "relation": "oneToOne",
+      "target": "api::categoria.categoria"
+    },
+    "local": {
+      "type": "relation",
+      "relation": "oneToOne",
+      "target": "api::local.local"
+    },
+    "organizador": {
+      "type": "relation",
+      "relation": "oneToOne",
+      "target": "api::organizador.organizador"
+    },
+    "estado": {
+      "type": "enumeration",
+      "enum": [
+        "Próximo",
+        "A decorrer",
+        "Terminado"
+      ]
+    }
+  }
+}
