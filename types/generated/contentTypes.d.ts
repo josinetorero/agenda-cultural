@@ -513,6 +513,7 @@ export interface ApiEventoEvento extends Struct.CollectionTypeSchema {
     >;
     preco: Schema.Attribute.Decimal;
     publishedAt: Schema.Attribute.DateTime;
+    seo: Schema.Attribute.Component<'seo.seo', false>;
     titulo: Schema.Attribute.String & Schema.Attribute.Required;
     updatedAt: Schema.Attribute.DateTime;
     updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
