@@ -496,10 +496,7 @@ export interface ApiEventoEvento extends Struct.CollectionTypeSchema {
       ['Pr\u00F3ximo', 'A decorrer', 'Terminado']
     >;
     hora: Schema.Attribute.Time;
-    imagem: Schema.Attribute.Media<
-      'images' | 'files' | 'videos' | 'audios',
-      true
-    >;
+    imagem: Schema.Attribute.Media<'images' | 'files' | 'videos' | 'audios'>;
     local: Schema.Attribute.Relation<'oneToOne', 'api::local.local'>;
     locale: Schema.Attribute.String & Schema.Attribute.Private;
     localizations: Schema.Attribute.Relation<
