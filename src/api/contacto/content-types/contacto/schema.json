@@ -1,0 +1,27 @@
+{
+  "kind": "collectionType",
+  "collectionName": "contactos",
+  "info": {
+    "singularName": "contacto",
+    "pluralName": "contactos",
+    "displayName": "Contacto"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "Nome": {
+      "type": "string"
+    },
+    "Email": {
+      "type": "email"
+    },
+    "Assunto": {
+      "type": "string"
+    },
+    "Mensagem": {
+      "type": "text"
+    }
+  }
+}

@@ -99,3 +99,321 @@ a{text-decoration:none;color:inherit}
   .filters{flex-direction:column}.page-header h1{font-size:31px}
   .footer-main{grid-template-columns:1fr}
 }
+/* ========================================
+PÁGINA DE CONTACTO
+======================================== */
+
+.contact-section {
+max-width: 1180px;
+margin: 0 auto;
+padding: 45px 20px 65px;
+}
+
+/* Cabeçalho da página */
+
+.contact-header {
+max-width: 700px;
+margin-bottom: 28px;
+}
+
+.contact-header .eyebrow {
+margin-bottom: 8px;
+}
+
+.contact-header h1 {
+font-size: 34px;
+line-height: 1.1;
+letter-spacing: -1px;
+margin: 5px 0 10px;
+font-weight: 850;
+}
+
+.contact-header p {
+color: var(--muted);
+font-size: 12px;
+line-height: 1.8;
+margin: 0;
+}
+
+/* Layout principal */
+
+.contact-container {
+display: grid;
+grid-template-columns: 0.85fr 1.4fr;
+gap: 22px;
+align-items: stretch;
+}
+
+/* ========================================
+INFORMAÇÕES DE CONTACTO
+======================================== */
+
+.contact-info {
+background: var(--purple-dark);
+color: #fff;
+border-radius: 8px;
+padding: 28px;
+position: relative;
+overflow: hidden;
+box-shadow: var(--shadow);
+}
+
+.contact-info::after {
+content: "";
+position: absolute;
+width: 180px;
+height: 180px;
+border-radius: 50%;
+background: rgba(135, 60, 240, .18);
+right: -70px;
+bottom: -70px;
+}
+
+.contact-info h2 {
+font-size: 21px;
+line-height: 1.2;
+margin: 0 0 12px;
+letter-spacing: -.5px;
+}
+
+.contact-info > p {
+color: #d8d2df;
+font-size: 10px;
+line-height: 1.8;
+margin: 0 0 22px;
+}
+
+/* Itens de contacto */
+
+.contact-details {
+display: flex;
+flex-direction: column;
+gap: 13px;
+margin-top: 25px;
+}
+
+.contact-detail {
+display: flex;
+align-items: center;
+gap: 11px;
+}
+
+.contact-detail-icon {
+width: 32px;
+height: 32px;
+border-radius: 6px;
+background: rgba(255,255,255,.10);
+display: flex;
+align-items: center;
+justify-content: center;
+font-size: 13px;
+flex-shrink: 0;
+}
+
+.contact-detail div {
+display: flex;
+flex-direction: column;
+gap: 2px;
+}
+
+.contact-detail strong {
+font-size: 9px;
+font-weight: 800;
+}
+
+.contact-detail span {
+color: #bdb5c6;
+font-size: 9px;
+}
+
+/* ========================================
+CARTÃO DO FORMULÁRIO
+======================================== */
+
+.contact-form-container {
+background: var(--white);
+border: 1px solid var(--border);
+border-radius: 8px;
+padding: 28px;
+box-shadow: 0 2px 8px rgba(20,10,30,.03);
+}
+
+.contact-form-title {
+margin-bottom: 22px;
+}
+
+.contact-form-title h2 {
+font-size: 18px;
+margin: 0 0 5px;
+}
+
+.contact-form-title p {
+color: var(--muted);
+font-size: 9px;
+margin: 0;
+line-height: 1.6;
+}
+
+/* ========================================
+CAMPOS
+======================================== */
+
+.form-group {
+margin-bottom: 16px;
+}
+
+.form-group label {
+display: block;
+color: var(--text);
+font-size: 9px;
+font-weight: 800;
+margin-bottom: 7px;
+}
+
+.form-group input,
+.form-group textarea {
+width: 100%;
+background: #fff;
+border: 1px solid var(--border);
+border-radius: 6px;
+padding: 11px 12px;
+color: var(--text);
+font-family: inherit;
+font-size: 10px;
+outline: none;
+transition: .2s;
+}
+
+.form-group input {
+height: 39px;
+}
+
+.form-group textarea {
+min-height: 125px;
+resize: vertical;
+line-height: 1.6;
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+color: #aaa5ae;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+border-color: var(--purple);
+box-shadow: 0 0 0 3px rgba(100,25,216,.07);
+}
+
+/* ========================================
+LINHA COM DOIS CAMPOS
+======================================== */
+
+.form-row {
+display: grid;
+grid-template-columns: 1fr 1fr;
+gap: 14px;
+}
+
+/* ========================================
+BOTÃO
+======================================== */
+
+.contact-form-container .btn.primary {
+border: 0;
+cursor: pointer;
+margin-top: 3px;
+transition: .2s;
+}
+
+.contact-form-container .btn.primary:hover {
+transform: translateY(-1px);
+box-shadow: 0 7px 20px rgba(100,25,216,.28);
+}
+
+.contact-form-container .btn.primary:disabled {
+opacity: .65;
+cursor: not-allowed;
+transform: none;
+}
+
+/* ========================================
+MENSAGEM DE RESULTADO
+======================================== */
+
+#resultado {
+min-height: 18px;
+margin: 13px 0 0;
+font-size: 9px;
+font-weight: 700;
+line-height: 1.5;
+}
+
+/* ========================================
+INFORMAÇÃO ADICIONAL
+======================================== */
+
+.contact-note {
+margin-top: 15px;
+color: var(--muted);
+font-size: 8px;
+line-height: 1.6;
+}
+
+.contact-note span {
+color: var(--purple);
+font-weight: 700;
+}
+
+/* ========================================
+RESPONSIVIDADE
+======================================== */
+
+@media(max-width:800px) {
+
+.contact-section {
+padding-top: 35px;
+}
+
+.contact-container {
+grid-template-columns: 1fr;
+}
+
+.contact-info {
+min-height: auto;
+}
+
+.contact-form-container {
+padding: 23px;
+}
+
+}
+
+@media(max-width:520px) {
+
+.contact-section {
+padding: 28px 14px 45px;
+}
+
+.contact-header h1 {
+font-size: 29px;
+}
+
+.contact-header p {
+font-size: 10px;
+}
+
+.contact-info {
+padding: 22px;
+}
+
+.contact-form-container {
+padding: 20px;
+}
+
+.form-row {
+grid-template-columns: 1fr;
+gap: 0;
+}
+
+}
