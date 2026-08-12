@@ -576,6 +576,35 @@ export interface ApiLocalLocal extends Struct.CollectionTypeSchema {
   };
 }
 
+export interface ApiMensagemMensagem extends Struct.CollectionTypeSchema {
+  collectionName: 'mensagems';
+  info: {
+    displayName: 'mensagem';
+    pluralName: 'mensagems';
+    singularName: 'mensagem';
+  };
+  options: {
+    draftAndPublish: true;
+  };
+  attributes: {
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    Email: Schema.Attribute.Email;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::mensagem.mensagem'
+    > &
+      Schema.Attribute.Private;
+    Nome: Schema.Attribute.String;
+    publishedAt: Schema.Attribute.DateTime;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+  };
+}
+
 export interface ApiOrganizadorOrganizador extends Struct.CollectionTypeSchema {
   collectionName: 'organizadors';
   info: {
@@ -1121,6 +1150,7 @@ declare module '@strapi/strapi' {
       'api::contacto.contacto': ApiContactoContacto;
       'api::evento.evento': ApiEventoEvento;
       'api::local.local': ApiLocalLocal;
+      'api::mensagem.mensagem': ApiMensagemMensagem;
       'api::organizador.organizador': ApiOrganizadorOrganizador;
       'plugin::content-releases.release': PluginContentReleasesRelease;
       'plugin::content-releases.release-action': PluginContentReleasesReleaseAction;

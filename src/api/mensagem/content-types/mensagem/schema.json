@@ -1,0 +1,21 @@
+{
+  "kind": "collectionType",
+  "collectionName": "mensagems",
+  "info": {
+    "singularName": "mensagem",
+    "pluralName": "mensagems",
+    "displayName": "mensagem"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "Nome": {
+      "type": "string"
+    },
+    "Email": {
+      "type": "email"
+    }
+  }
+}
