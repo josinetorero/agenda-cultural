@@ -5,20 +5,28 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Confirme a compra de bilhetes na Agenda Cultural MZ.">
   <title>Agenda Cultural MZ | Checkout</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
   <header class="topbar">
     <a class="brand" href="index.html">Agenda Cultural <span>MZ</span></a>
-    <nav>
+    <button class="nav-toggle" type="button" aria-label="Abrir menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="topbar-nav">
       <a href="index.html">Início</a>
       <a href="eventos.html">Eventos</a>
       <a href="bilhetes.html">Bilhetes</a>
       <a href="sobre.html">Sobre Nós</a>
       <a href="contacto.html">Contacto</a>
     </nav>
-    <div id="authArea" class="auth-area"></div>
-    <a href="https://wa.me/258840000000?text=Olá!%20Gostaria%20de%20mais%20informações%20sobre%20os%20eventos." class="whatsapp-link" target="_blank" aria-label="Contactar via WhatsApp">💬</a>
+    <div class="topbar-actions">
+      <div id="authArea" class="auth-area"></div>
+      <a href="https://wa.me/258840000000?text=Olá!%20Gostaria%20de%20mais%20informações%20sobre%20os%20eventos." class="whatsapp-link" target="_blank" aria-label="Contactar via WhatsApp">💬</a>
+    </div>
   </header>
 
   <main id="checkoutApp"></main>
@@ -29,5 +37,6 @@
   <script src="js/api.js"></script>
   <script src="js/auth.js"></script>
   <script src="js/checkout.js"></script>
+  <script src="js/ui.js"></script>
 </body>
 </html>

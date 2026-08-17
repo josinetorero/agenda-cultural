@@ -1,0 +1,124 @@
+/* ============================================================
+   BILHETES — lista, estados, modal e QR
+   ============================================================ */
+
+#ticketsApp {
+  min-height: 60vh;
+}
+
+.ticket-list {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.ticket-list-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-5);
+  padding: var(--space-5);
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+.ticket-list-card::before {
+  content: "";
+  align-self: stretch;
+  width: 4px;
+  margin: -20px 0 -20px -20px;
+  border-radius: var(--radius) 0 0 var(--radius);
+  background: linear-gradient(180deg, var(--purple-400), var(--purple-900));
+}
+.ticket-list-card:hover {
+  transform: scale(1.01);
+  box-shadow: var(--shadow);
+}
+.ticket-list-card h3 { margin-bottom: 6px; }
+.ticket-list-card p {
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+
+/* ===== MODAL ===== */
+.ticket-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-5);
+  background: rgba(18, 10, 32, 0.62);
+  backdrop-filter: blur(8px);
+  animation: fadeIn 0.25s ease;
+}
+.ticket-modal.hidden { display: none; }
+.ticket-modal-content { width: min(420px, 100%); }
+.ticket-close {
+  display: block;
+  margin: 0 0 10px auto;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: #fff;
+  padding: 8px 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* ===== BILHETE DIGITAL ===== */
+.digital-ticket {
+  position: relative;
+  overflow: hidden;
+  padding: var(--space-6);
+  text-align: center;
+  color: #fff;
+  border-radius: var(--radius-lg);
+  background:
+    radial-gradient(circle at top right, rgba(135, 60, 240, 0.45), transparent 36%),
+    linear-gradient(160deg, #1b1326, #32105f 70%);
+  box-shadow: var(--shadow-lg);
+}
+.digital-ticket header {
+  letter-spacing: 0.22em;
+  font-size: 0.7rem;
+  font-weight: 800;
+  color: var(--purple-200);
+}
+.digital-ticket h2 {
+  color: #fff;
+  margin: var(--space-4) 0 var(--space-2);
+}
+.digital-ticket p {
+  color: rgba(255, 255, 255, 0.82);
+  font-size: 0.88rem;
+}
+.qr-box {
+  width: 164px;
+  height: 164px;
+  margin: var(--space-5) auto;
+  display: grid;
+  place-items: center;
+  padding: 8px;
+  background: #fff;
+  border-radius: var(--radius);
+}
+.qr-box img,
+.qr-box canvas {
+  width: 148px !important;
+  height: 148px !important;
+}
+
+@media (max-width: 700px) {
+  .ticket-list-card {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .ticket-list-card::before {
+    width: auto;
+    height: 4px;
+    margin: -20px -20px 12px;
+    border-radius: var(--radius) var(--radius) 0 0;
+  }
+}

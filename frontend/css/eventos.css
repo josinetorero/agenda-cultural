@@ -1,0 +1,168 @@
+/* ============================================================
+   EVENTOS — hero, filtros, chips, detalhes e compra
+   ============================================================ */
+
+.events-hero {
+  position: relative;
+  overflow: hidden;
+  padding: 5.5rem 1.5rem 4rem;
+  text-align: center;
+  color: #fff;
+  background:
+    linear-gradient(135deg, rgba(50, 16, 95, 0.88), rgba(100, 25, 216, 0.55)),
+    url("https://images.unsplash.com/photo-1528605248644-14dd04022da1?auto=format&fit=crop&w=1500&q=85") center/cover;
+}
+.events-hero::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 48px;
+  background: linear-gradient(transparent, var(--bg));
+}
+.events-hero-content h1 {
+  color: #fff;
+  font-size: clamp(2rem, 5vw, 3.2rem);
+}
+.events-hero-content p {
+  color: rgba(255, 255, 255, 0.86);
+  margin-top: var(--space-2);
+}
+
+/* ===== FILTROS E CHIPS ===== */
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+}
+.filters input { flex: 1; min-width: 180px; }
+.filters select { min-width: 180px; }
+
+.category-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-bottom: var(--space-6);
+}
+.chip {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-full);
+  background: var(--white);
+  padding: 8px 16px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform var(--transition), background var(--transition), color var(--transition), box-shadow var(--transition);
+}
+.chip:hover {
+  transform: scale(1.04);
+  box-shadow: var(--shadow-sm);
+}
+.chip.active {
+  color: #fff;
+  background: linear-gradient(135deg, var(--purple-400), var(--purple-900));
+  border-color: transparent;
+  box-shadow: 0 8px 18px rgba(100, 25, 216, 0.25);
+}
+
+/* ===== DETALHE DO EVENTO ===== */
+.detail-hero {
+  max-width: var(--container);
+  margin: var(--space-6) auto 0;
+  padding: 0 var(--space-5);
+}
+.detail-hero img {
+  width: 100%;
+  height: 390px;
+  object-fit: cover;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+}
+.detail-content {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: var(--space-8) var(--space-5) var(--space-12);
+  animation: fadeUp 0.6s var(--ease);
+}
+.detail-content .lead {
+  color: var(--muted);
+  font-size: 1rem;
+  line-height: 1.8;
+}
+
+.info-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: var(--space-5) 0;
+}
+.info-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 14px;
+  border-radius: var(--radius-full);
+  background: var(--purple-50);
+  color: var(--purple-900);
+  font-size: 0.85rem;
+  font-weight: 650;
+}
+
+.organizer-box {
+  margin: var(--space-6) 0;
+  padding: var(--space-5);
+  background: var(--bg-alt);
+  border-radius: var(--radius);
+  border-left: 4px solid var(--purple);
+}
+
+/* ===== CAIXA DE COMPRA ===== */
+.ticket-box {
+  margin-top: var(--space-8);
+  padding: var(--space-6);
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+}
+.ticket-box h3 { margin-bottom: var(--space-3); }
+.ticket-box select,
+.ticket-box input[type="number"] {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+  outline: none;
+}
+.qty-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: var(--space-4) 0;
+}
+.qty-btn {
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--white);
+  cursor: pointer;
+  transition: background var(--transition), transform var(--transition);
+}
+.qty-btn:hover {
+  background: var(--purple-50);
+  transform: scale(1.06);
+}
+.qty-row input { width: 64px; text-align: center; }
+.ticket-total { font-size: 1.15rem; }
+.ticket-availability.esgotado { color: var(--danger); font-weight: 800; }
+
+.organizer-contact-section {
+  margin-top: var(--space-10);
+  padding-top: var(--space-8);
+  border-top: 1px solid var(--border);
+}
+.organizer-form { max-width: 520px; }
+
+@media (max-width: 800px) {
+  .detail-hero img { height: 240px; }
+  .filters { flex-direction: column; }
+}
