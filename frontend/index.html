@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="pt">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,56 +8,138 @@
   <title>CultAgenda | Início</title>
   <link rel="stylesheet" href="css/style.css">
 </head>
+
 <body>
   <header class="topbar">
     <a class="brand" href="index.html">Cult<span>Agenda</span></a>
     <nav>
-      <a class="active" href="index.html">⌂ <span>Home</span></a>
+      <a href="index.html">⌂ <span>Home</span></a>
       <a href="eventos.html">▣ <span>Eventos</span></a>
       <a href="eventos.html">▦ <span>Categorias</span></a>
       <a href="sobre.html">ⓘ <span>About</span></a>
-      <a href="contacto.html">✉ <span>Contactos</span></a>
+      <a class="active" href="contacto.html">✉ <span>Contactos</span></a>
     </nav>
-    <button class="icon-btn" aria-label="Notificações">♧</button>
+    <!-- NOVO: Link WhatsApp -->
+    <a href="https://wa.me/258840000000?text=Olá!%20Gostaria%20de%20mais%20informações%20sobre%20os%20eventos."
+      class="whatsapp-link" target="_blank" aria-label="Contactar via WhatsApp">
+      💬
+    </a>
   </header>
 
   <main>
-    <section class="section">
-      <div class="section-heading">
-        <h1>Destaques</h1>
-      </div>
-
-      <article class="hero-card">
-        <img src="https://images.unsplash.com/photo-1465847899084-d164df4dedc6?auto=format&fit=crop&w=1500&q=85" alt="Orquestra sinfónica em apresentação">
-        <div class="hero-overlay"></div>
-        <div class="hero-content">
-          <span class="badge">Música Clássica</span>
-          <h2>Orquestra Sinfónica<br>Nacional</h2>
-          <p>Uma noite inesquecível com interpretações contemporâneas dos grandes mestres.</p>
-          <a class="btn primary" href="evento.html?id=1">▣ &nbsp; Garantir Ingressos</a>
+    <!-- SLIDES / HERO CAROUSEL -->
+    <section class="section hero-slider-section">
+      <div class="hero-slider">
+        <div class="slider-container" id="heroSlider">
+          <div class="slide active">
+            <img src="https://images.unsplash.com/photo-1465847899084-d164df4dedc6?auto=format&fit=crop&w=1500&q=85"
+              alt="Orquestra Sinfónica">
+            <div class="slide-overlay"></div>
+            <div class="slide-content">
+              <span class="badge">Música Clássica</span>
+              <h2>Orquestra Sinfónica Nacional</h2>
+              <p>Uma noite inesquecível com interpretações contemporâneas dos grandes mestres.</p>
+              <a class="btn primary" href="evento.html?id=1">▣ Garantir Ingressos</a>
+            </div>
+          </div>
+          <div class="slide">
+            <img src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=1500&q=85"
+              alt="Exposição de Arte">
+            <div class="slide-overlay"></div>
+            <div class="slide-content">
+              <span class="badge">Arte Contemporânea</span>
+              <h2>Exposição Coletiva</h2>
+              <p>Obras de artistas moçambicanos em exposição imperdível.</p>
+              <a class="btn primary" href="evento.html?id=2">▣ Ver Exposição</a>
+            </div>
+          </div>
+          <div class="slide">
+            <img src="https://images.unsplash.com/photo-1507676184212-d03ab07a01bf?auto=format&fit=crop&w=1500&q=85"
+              alt="Teatro">
+            <div class="slide-overlay"></div>
+            <div class="slide-content">
+              <span class="badge">Teatro</span>
+              <h2>Peça "A Alma dos Nossos"</h2>
+              <p>Uma história emocionante sobre identidade e pertencimento.</p>
+              <a class="btn primary" href="evento.html?id=3">▣ Reservar Lugar</a>
+            </div>
+          </div>
         </div>
-      </article>
+
+        <!-- Controles -->
+        <button class="slider-btn prev" onclick="changeSlide(-1)">‹</button>
+        <button class="slider-btn next" onclick="changeSlide(1)">›</button>
+
+        <!-- Indicadores -->
+        <div class="slider-dots" id="sliderDots"></div>
+      </div>
     </section>
 
     <section class="section">
-      <div class="section-heading">
-        <h2>Eventos Hoje</h2>
-        <a href="eventos.html">Ver todos →</a>
-      </div>
-      <div id="todayEvents" class="event-grid"></div>
-    </section>
+  <div class="section-heading">
+    <h2>Eventos da Semana</h2>
+    <a href="eventos.html">Ver todos →</a>
+  </div>
+  <div id="weeklyEvents" class="event-grid"></div>
+</section>
+
 
     <section class="section">
       <div class="section-heading">
         <h2>Explore por categoria</h2>
       </div>
       <div class="category-grid">
-        <a href="eventos.html?categoria=musica" class="category-card"><span>♫</span><strong>Música</strong><small>Concertos e festivais</small></a>
-        <a href="eventos.html?categoria=arte" class="category-card"><span>◈</span><strong>Arte</strong><small>Exposições e galerias</small></a>
-        <a href="eventos.html?categoria=teatro" class="category-card"><span>✦</span><strong>Teatro</strong><small>Peças e espetáculos</small></a>
-        <a href="eventos.html?categoria=outros" class="category-card"><span>✧</span><strong>Outros</strong><small>Eventos culturais</small></a>
+        <a href="eventos.html?categoria=Musica" class="category-card">
+          <span>♫</span><strong>Música</strong><small>Concertos e festivais</small>
+        </a>
+        <a href="eventos.html?categoria=Arte" class="category-card">
+          <span>◈</span><strong>Arte</strong><small>Exposições e galerias</small>
+        </a>
+        <a href="eventos.html?categoria=Teatro" class="category-card">
+          <span>✦</span><strong>Teatro</strong><small>Peças e espetáculos</small>
+        </a>
+        <a href="eventos.html?categoria=Outros" class="category-card">
+          <span>✧</span><strong>Outros</strong><small>Eventos culturais</small>
+        </a>
       </div>
     </section>
+
+    <!-- ===== PARCEIROS / FORNECEDORES ===== -->
+   <section class="section parceiros-section">
+      <div class="section-heading">
+        <h2>Nossos Parceiros</h2>
+        <a href="#">Ver todos →</a>
+      </div>
+      <div class="parceiros-grid">
+        <div class="parceiro-card">
+          <div class="parceiro-placeholder" style="background: #1a1a2e;">CCM</div>
+          <span>Centro Cultural</span>
+        </div>
+        <div class="parceiro-card">
+          <div class="parceiro-placeholder" style="background: #2d1b69;">FC</div>
+          <span>Fundação Cultural</span>
+        </div>
+        <div class="parceiro-card">
+          <div class="parceiro-placeholder" style="background: #6419d8;">GAM</div>
+          <span>Galeria Arte Moderna</span>
+        </div>
+        <div class="parceiro-card">
+          <div class="parceiro-placeholder" style="background: #873cf0;">TAZ</div>
+          <span>Teatro AZ</span>
+        </div>
+        <div class="parceiro-card">
+          <div class="parceiro-placeholder" style="background: #32105f;">MMC</div>
+          <span>Música MC</span>
+        </div>
+        <div class="parceiro-card">
+          <div class="parceiro-placeholder" style="background: #1a1a2e;">CC</div>
+          <span>Cine Club</span>
+        </div>
+      </div>
+    </section>
+
+  
+
   </main>
 
   <footer class="footer">
@@ -87,6 +170,49 @@
   </footer>
 
   <script src="js/api.js"></script>
-<script src="js/app.js"></script>
+  <script src="js/app.js"></script>
+
+  <script>
+    // ===== SLIDER FUNCTIONALITY =====
+    let currentSlide = 0;
+    const slides = document.querySelectorAll('.slide');
+    const dots = document.querySelector('#sliderDots');
+
+    if (slides.length > 0 && dots) {
+      // Create dots
+      slides.forEach((_, i) => {
+        const dot = document.createElement('span');
+        dot.className = `dot${i === 0 ? ' active' : ''}`;
+        dot.onclick = () => goToSlide(i);
+        dots.appendChild(dot);
+      });
+
+      function goToSlide(index) {
+        slides.forEach(s => s.classList.remove('active'));
+        document.querySelectorAll('.dot').forEach(d => d.classList.remove('active'));
+        currentSlide = (index + slides.length) % slides.length;
+        slides[currentSlide].classList.add('active');
+        document.querySelectorAll('.dot')[currentSlide].classList.add('active');
+      }
+
+      window.changeSlide = function (direction) {
+        goToSlide(currentSlide + direction);
+      };
+
+      // Auto-slide
+      let slideInterval = setInterval(() => changeSlide(1), 5000);
+
+      // Pause on hover
+      const slider = document.querySelector('.hero-slider');
+      if (slider) {
+        slider.addEventListener('mouseenter', () => clearInterval(slideInterval));
+        slider.addEventListener('mouseleave', () => {
+          slideInterval = setInterval(() => changeSlide(1), 5000);
+        });
+      }
+    }
+  </script>
+
 </body>
+
 </html>

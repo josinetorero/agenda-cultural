@@ -1,23 +1,13 @@
 <!DOCTYPE html>
-
 <html lang="pt">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<meta
-name="description"
-content="Entre em contacto com a CultAgenda. Envie dúvidas, sugestões ou pedidos de informação."
-
->
-
+  <meta name="description" content="Entre em contacto com a CultAgenda. Envie dúvidas, sugestões ou pedidos de informação.">
   <title>CultAgenda | Contactos</title>
-
   <link rel="stylesheet" href="css/style.css">
 </head>
-
 <body>
-
   <header class="topbar">
     <a class="brand" href="index.html">Cult<span>Agenda</span></a>
     <nav>
@@ -27,220 +17,114 @@ content="Entre em contacto com a CultAgenda. Envie dúvidas, sugestões ou pedid
       <a href="sobre.html">ⓘ <span>About</span></a>
       <a class="active" href="contacto.html">✉ <span>Contactos</span></a>
     </nav>
-    <button class="icon-btn" aria-label="Notificações">♧</button>
+    <a href="https://wa.me/258840000000?text=Olá!%20Gostaria%20de%20mais%20informações" 
+       class="whatsapp-link" target="_blank" aria-label="Contactar via WhatsApp">💬</a>
   </header>
 
-  <!-- CONTEÚDO -->
-
   <main>
+    <section class="section contact-section">
+      <div class="contact-header">
+        <span class="eyebrow">CONTACTO</span>
+        <h1>Fale connosco</h1>
+        <p>Estamos aqui para ajudar. Envie-nos uma mensagem ou visite-nos no nosso espaço.</p>
+      </div>
 
+      <div class="contact-container">
+        <!-- INFORMAÇÕES DA INSTITUIÇÃO -->
+        <div class="contact-info">
+          <h2>📬 Contactos da CultAgenda</h2>
+          <p>Estamos disponíveis para responder às suas perguntas e sugestões.</p>
 
-<section class="section">
+          <div class="contact-details">
+            <div class="contact-detail">
+              <div class="contact-detail-icon">📞</div>
+              <div>
+                <strong>Telefone</strong>
+                <span>+258 84 000 0000</span>
+                <span>+258 82 000 0000</span>
+              </div>
+            </div>
 
-  <div class="section-heading">
-    <h1>Entre em contacto</h1>
-  </div>
+            <div class="contact-detail">
+              <div class="contact-detail-icon">✉️</div>
+              <div>
+                <strong>Email</strong>
+                <span>geral@cultagenda.co.mz</span>
+                <span>eventos@cultagenda.co.mz</span>
+              </div>
+            </div>
 
-  <div class="contact-container">
+            <div class="contact-detail">
+              <div class="contact-detail-icon">📍</div>
+              <div>
+                <strong>Endereço</strong>
+                <span>Av. 25 de Setembro, n° 123</span>
+                <span>Maputo, Moçambique</span>
+              </div>
+            </div>
 
-    <div class="contact-info">
+            <div class="contact-detail">
+              <div class="contact-detail-icon">🕐</div>
+              <div>
+                <strong>Horário</strong>
+                <span>Seg–Sex: 8h – 17h</span>
+                <span>Sáb: 9h – 13h</span>
+              </div>
+            </div>
+          </div>
 
-      <h2>Fale connosco</h2>
-
-      <p>
-        Tem alguma dúvida, sugestão ou precisa de mais informações?
-        Envie-nos uma mensagem através do formulário.
-      </p>
-
-      <p>
-        A equipa da CultAgenda está disponível para ajudar.
-      </p>
-
-    </div>
-
-
-    <div class="contact-form-container">
-
-      <form id="contactForm">
-
-        <div class="form-group">
-
-          <label for="nome">
-            Nome
-          </label>
-
-          <input
-            type="text"
-            id="nome"
-            name="nome"
-            placeholder="Digite o seu nome"
-            required
-          >
-
+          <!-- Mapa -->
+          <div style="margin-top:20px; border-radius:6px; overflow:hidden;">
+            <iframe 
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d14363.527320315944!2d32.5725!3d-25.966!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x1ee69b0c2b0c2b0b%3A0x2b0c2b0c2b0c2b0c!2sMaputo%2C%20Mozambique!5e0!3m2!1sen!2s!4v1234567890"
+              width="100%" height="200" style="border:0;" allowfullscreen="" loading="lazy">
+            </iframe>
+          </div>
         </div>
 
+        <!-- FORMULÁRIO -->
+        <div class="contact-form-container">
+          <div class="contact-form-title">
+            <h2>Envie uma mensagem</h2>
+            <p>Responderemos o mais rápido possível.</p>
+          </div>
 
-        <div class="form-group">
+          <form id="contactForm">
+            <div class="form-group">
+              <label for="nome">Nome completo</label>
+              <input type="text" id="nome" name="nome" placeholder="Digite o seu nome" required>
+            </div>
 
-          <label for="email">
-            Email
-          </label>
+            <div class="form-group">
+              <label for="email">Email</label>
+              <input type="email" id="email" name="email" placeholder="Digite o seu email" required>
+            </div>
 
-          <input
-            type="email"
-            id="email"
-            name="email"
-            placeholder="Digite o seu email"
-            required
-          >
+            <div class="form-group">
+              <label for="assunto">Assunto</label>
+              <input type="text" id="assunto" name="assunto" placeholder="Assunto da mensagem" required>
+            </div>
 
+            <div class="form-group">
+              <label for="mensagem">Mensagem</label>
+              <textarea id="mensagem" name="mensagem" rows="6" placeholder="Escreva a sua mensagem..." required></textarea>
+            </div>
+
+            <button type="submit" class="btn primary" id="submitButton">Enviar mensagem</button>
+            <p id="resultado" aria-live="polite"></p>
+          </form>
+
+          <p class="contact-note">🔒 Os seus dados estão seguros. <span>Não partilhamos</span> as suas informações com terceiros.</p>
         </div>
-
-
-        <div class="form-group">
-
-          <label for="assunto">
-            Assunto
-          </label>
-
-          <input
-            type="text"
-            id="assunto"
-            name="assunto"
-            placeholder="Assunto da mensagem"
-            required
-          >
-
-        </div>
-
-
-        <div class="form-group">
-
-          <label for="mensagem">
-            Mensagem
-          </label>
-
-          <textarea
-            id="mensagem"
-            name="mensagem"
-            rows="7"
-            placeholder="Escreva a sua mensagem..."
-            required
-          ></textarea>
-
-        </div>
-
-
-        <button
-          type="submit"
-          class="btn primary"
-          id="submitButton"
-        >
-          Enviar mensagem
-        </button>
-
-        <p
-          id="resultado"
-          aria-live="polite"
-        ></p>
-
-      </form>
-
-    </div>
-
-  </div>
-
-</section>
-
+      </div>
+    </section>
   </main>
 
-  <!-- FOOTER -->
-
   <footer class="footer">
-
-
-  <div>
-
-    <a class="brand footer-brand" href="index.html">
-      Cult<span>Agenda</span>
-    </a>
-
-    <p>
-      Descubra o que acontece na sua cidade.<br>
-      Arte, cultura e entretenimento num só lugar.
-    </p>
-
-  </div>
-
-
-  <div>
-
-    <h3>Navegação</h3>
-
-    <a href="index.html">
-      Início
-    </a>
-
-    <a href="eventos.html">
-      Eventos
-    </a>
-
-    <a href="sobre.html">
-      Sobre nós
-    </a>
-
-    <a href="contacto.html">
-      Contactos
-    </a>
-
-  </div>
-
-
-  <div>
-
-    <h3>Ajuda</h3>
-
-    <a href="#">
-      Perguntas frequentes
-    </a>
-
-    <a href="contacto.html">
-      Contactos
-    </a>
-
-    <a href="#">
-      Termos e condições
-    </a>
-
-  </div>
-
-
-  <div>
-
-    <h3>Siga-nos</h3>
-
-    <div class="socials">
-      <a href="#">f</a>
-      <a href="#">◎</a>
-      <a href="#">in</a>
-    </div>
-
-  </div>
-
-</div>
-
-
-<div class="footer-bottom">
-  © 2026 CultAgenda. Todos os direitos reservados.
-</div>
-
+    <!-- footer existente -->
   </footer>
 
-  <!-- JAVASCRIPT -->
-
   <script src="js/api.js"></script>
-
   <script src="js/contacto.js"></script>
-
 </body>
 </html>

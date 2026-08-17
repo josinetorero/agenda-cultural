@@ -10,16 +10,22 @@
 </head>
 <body>
   <header class="topbar">
-    <a class="brand" href="index.html">Cult<span>Agenda</span></a>
-    <nav>
-      <a href="index.html">⌂ <span>Home</span></a>
-      <a class="active" href="eventos.html">▣ <span>Eventos</span></a>
-      <a href="eventos.html">▦ <span>Categorias</span></a>
-      <a href="sobre.html">ⓘ <span>About</span></a>
-      <a href="contacto.html">✉ <span>Contactos</span></a>
-    </nav>
-    <button class="icon-btn" aria-label="Notificações">♧</button>
-  </header>
+  <a class="brand" href="index.html">Cult<span>Agenda</span></a>
+  <nav>
+    <a href="index.html">⌂ <span>Home</span></a>
+    <a href="eventos.html">▣ <span>Eventos</span></a>
+    <a href="eventos.html">▦ <span>Categorias</span></a>
+    <a href="sobre.html">ⓘ <span>About</span></a>
+    <a class="active" href="contacto.html">✉ <span>Contactos</span></a>
+  </nav>
+  <!-- NOVO: Link WhatsApp -->
+  <a href="https://wa.me/258840000000?text=Olá!%20Gostaria%20de%20mais%20informações%20sobre%20os%20eventos." 
+     class="whatsapp-link" 
+     target="_blank"
+     aria-label="Contactar via WhatsApp">
+    💬
+  </a>
+</header>
 
   <main id="eventDetail"></main>
 
@@ -32,6 +38,7 @@
     </div>
     <div class="footer-bottom">© 2026 CultAgenda. Todos os direitos reservados.</div>
   </footer>
+<script src="js/organizer.js"></script>
 <script src="js/api.js"></script>
 <script src="js/app.js"></script>
 </body>
