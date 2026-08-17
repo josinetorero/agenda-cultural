@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Crie a sua conta na Agenda Cultural MZ para comprar bilhetes digitais.">
+  <title>Agenda Cultural MZ | Registo</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html">Agenda Cultural <span>MZ</span></a>
+    <nav>
+      <a href="index.html">Início</a>
+      <a href="eventos.html">Eventos</a>
+      <a href="bilhetes.html">Bilhetes</a>
+      <a href="sobre.html">Sobre Nós</a>
+      <a href="contacto.html">Contacto</a>
+    </nav>
+    <div id="authArea" class="auth-area"></div>
+    <a href="https://wa.me/258840000000?text=Olá!%20Gostaria%20de%20mais%20informações%20sobre%20os%20eventos." class="whatsapp-link" target="_blank" aria-label="Contactar via WhatsApp">💬</a>
+  </header>
+
+  <main>
+    <section class="page-header">
+      <span class="eyebrow">CONTA</span>
+      <h1>Criar conta</h1>
+      <p>Registe-se para comprar bilhetes e guardar o seu histórico.</p>
+    </section>
+    <form id="registerForm" class="auth-page">
+      <div class="form-group">
+        <label for="username">Nome</label>
+        <input id="username" required>
+      </div>
+      <div class="form-group">
+        <label for="email">Email</label>
+        <input id="email" type="email" required>
+      </div>
+      <div class="form-group">
+        <label for="password">Palavra-passe</label>
+        <input id="password" type="password" minlength="6" required>
+      </div>
+      <div class="form-group">
+        <label for="confirmPassword">Confirmar palavra-passe</label>
+        <input id="confirmPassword" type="password" minlength="6" required>
+      </div>
+      <button type="submit" class="btn primary">Registar</button>
+      <p id="authMessage" class="buy-message"></p>
+      <p>Já tem conta? <a href="login.html">Iniciar sessão</a></p>
+    </form>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-bottom">© 2026 Agenda Cultural MZ. Todos os direitos reservados.</div>
+  </footer>
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>

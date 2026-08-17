@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Inicie sessão na Agenda Cultural MZ para comprar bilhetes e consultar os seus eventos.">
+  <title>Agenda Cultural MZ | Entrar</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html">Agenda Cultural <span>MZ</span></a>
+    <nav>
+      <a href="index.html">Início</a>
+      <a href="eventos.html">Eventos</a>
+      <a href="bilhetes.html">Bilhetes</a>
+      <a href="sobre.html">Sobre Nós</a>
+      <a href="contacto.html">Contacto</a>
+    </nav>
+    <div id="authArea" class="auth-area"></div>
+    <a href="https://wa.me/258840000000?text=Olá!%20Gostaria%20de%20mais%20informações%20sobre%20os%20eventos." class="whatsapp-link" target="_blank" aria-label="Contactar via WhatsApp">💬</a>
+  </header>
+
+  <main>
+    <section class="page-header">
+      <span class="eyebrow">CONTA</span>
+      <h1>Iniciar sessão</h1>
+      <p>Entre para comprar bilhetes e consultar os seus QR Codes.</p>
+    </section>
+    <form id="loginForm" class="auth-page">
+      <div class="form-group">
+        <label for="identifier">Email ou nome de utilizador</label>
+        <input id="identifier" required>
+      </div>
+      <div class="form-group">
+        <label for="password">Palavra-passe</label>
+        <input id="password" type="password" required>
+      </div>
+      <button type="submit" class="btn primary">Entrar</button>
+      <p id="authMessage" class="buy-message"></p>
+      <p>Ainda não tem conta? <a href="registo.html">Criar conta</a></p>
+    </form>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-bottom">© 2026 Agenda Cultural MZ. Todos os direitos reservados.</div>
+  </footer>
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>

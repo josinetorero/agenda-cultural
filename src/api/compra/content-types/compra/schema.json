@@ -1,0 +1,72 @@
+{
+  "kind": "collectionType",
+  "collectionName": "compras",
+  "info": {
+    "singularName": "compra",
+    "pluralName": "compras",
+    "displayName": "Compra"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "codigo": {
+      "type": "string",
+      "required": true,
+      "unique": true
+    },
+    "utilizador": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "plugin::users-permissions.user"
+    },
+    "evento": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::evento.evento"
+    },
+    "quantidade": {
+      "type": "integer",
+      "required": true,
+      "min": 1
+    },
+    "valorTotal": {
+      "type": "decimal",
+      "required": true
+    },
+    "estado": {
+      "type": "enumeration",
+      "enum": ["pendente", "paga", "cancelada"],
+      "default": "pendente",
+      "required": true
+    },
+    "metodoPagamento": {
+      "type": "enumeration",
+      "enum": ["M-Pesa", "e-Mola", "Cartão"]
+    },
+    "dataCompra": {
+      "type": "datetime"
+    },
+    "nomeComprador": {
+      "type": "string"
+    },
+    "emailComprador": {
+      "type": "email"
+    },
+    "telefoneComprador": {
+      "type": "string"
+    },
+    "tipoBilhete": {
+      "type": "enumeration",
+      "enum": ["Normal", "VIP", "Premium"],
+      "default": "Normal"
+    },
+    "bilhetes": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::bilhete.bilhete",
+      "mappedBy": "compra"
+    }
+  }
+}

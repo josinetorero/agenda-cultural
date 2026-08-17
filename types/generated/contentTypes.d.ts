@@ -443,6 +443,52 @@ export interface AdminUser extends Struct.CollectionTypeSchema {
   };
 }
 
+export interface ApiBilheteBilhete extends Struct.CollectionTypeSchema {
+  collectionName: 'bilhetes';
+  info: {
+    displayName: 'Bilhete';
+    pluralName: 'bilhetes';
+    singularName: 'bilhete';
+  };
+  options: {
+    draftAndPublish: false;
+  };
+  attributes: {
+    codigo: Schema.Attribute.String &
+      Schema.Attribute.Required &
+      Schema.Attribute.Unique;
+    compra: Schema.Attribute.Relation<'manyToOne', 'api::compra.compra'>;
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    dataCompra: Schema.Attribute.DateTime;
+    estado: Schema.Attribute.Enumeration<
+      ['v\u00E1lido', 'cancelado', 'utilizado']
+    > &
+      Schema.Attribute.Required &
+      Schema.Attribute.DefaultTo<'v\u00E1lido'>;
+    evento: Schema.Attribute.Relation<'manyToOne', 'api::evento.evento'>;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::bilhete.bilhete'
+    > &
+      Schema.Attribute.Private;
+    preco: Schema.Attribute.Decimal;
+    publishedAt: Schema.Attribute.DateTime;
+    qrCode: Schema.Attribute.String;
+    tipo: Schema.Attribute.Enumeration<['Normal', 'VIP', 'Premium']> &
+      Schema.Attribute.DefaultTo<'Normal'>;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    utilizador: Schema.Attribute.Relation<
+      'manyToOne',
+      'plugin::users-permissions.user'
+    >;
+  };
+}
+
 export interface ApiCategoriaCategoria extends Struct.CollectionTypeSchema {
   collectionName: 'categorias';
   info: {
@@ -469,6 +515,63 @@ export interface ApiCategoriaCategoria extends Struct.CollectionTypeSchema {
     updatedAt: Schema.Attribute.DateTime;
     updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
+  };
+}
+
+export interface ApiCompraCompra extends Struct.CollectionTypeSchema {
+  collectionName: 'compras';
+  info: {
+    displayName: 'Compra';
+    pluralName: 'compras';
+    singularName: 'compra';
+  };
+  options: {
+    draftAndPublish: false;
+  };
+  attributes: {
+    bilhetes: Schema.Attribute.Relation<'oneToMany', 'api::bilhete.bilhete'>;
+    codigo: Schema.Attribute.String &
+      Schema.Attribute.Required &
+      Schema.Attribute.Unique;
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    dataCompra: Schema.Attribute.DateTime;
+    emailComprador: Schema.Attribute.Email;
+    estado: Schema.Attribute.Enumeration<['pendente', 'paga', 'cancelada']> &
+      Schema.Attribute.Required &
+      Schema.Attribute.DefaultTo<'pendente'>;
+    evento: Schema.Attribute.Relation<'manyToOne', 'api::evento.evento'>;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::compra.compra'
+    > &
+      Schema.Attribute.Private;
+    metodoPagamento: Schema.Attribute.Enumeration<
+      ['M-Pesa', 'e-Mola', 'Cart\u00E3o']
+    >;
+    nomeComprador: Schema.Attribute.String;
+    publishedAt: Schema.Attribute.DateTime;
+    quantidade: Schema.Attribute.Integer &
+      Schema.Attribute.Required &
+      Schema.Attribute.SetMinMax<
+        {
+          min: 1;
+        },
+        number
+      >;
+    telefoneComprador: Schema.Attribute.String;
+    tipoBilhete: Schema.Attribute.Enumeration<['Normal', 'VIP', 'Premium']> &
+      Schema.Attribute.DefaultTo<'Normal'>;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    utilizador: Schema.Attribute.Relation<
+      'manyToOne',
+      'plugin::users-permissions.user'
+    >;
+    valorTotal: Schema.Attribute.Decimal & Schema.Attribute.Required;
   };
 }
 
@@ -514,6 +617,20 @@ export interface ApiEventoEvento extends Struct.CollectionTypeSchema {
     draftAndPublish: true;
   };
   attributes: {
+    assentosDisponiveis: Schema.Attribute.Integer &
+      Schema.Attribute.SetMinMax<
+        {
+          min: 0;
+        },
+        number
+      >;
+    capacidade: Schema.Attribute.Integer &
+      Schema.Attribute.SetMinMax<
+        {
+          min: 0;
+        },
+        number
+      >;
     categoria: Schema.Attribute.Relation<
       'oneToOne',
       'api::categoria.categoria'
@@ -1146,7 +1263,9 @@ declare module '@strapi/strapi' {
       'admin::transfer-token': AdminTransferToken;
       'admin::transfer-token-permission': AdminTransferTokenPermission;
       'admin::user': AdminUser;
+      'api::bilhete.bilhete': ApiBilheteBilhete;
       'api::categoria.categoria': ApiCategoriaCategoria;
+      'api::compra.compra': ApiCompraCompra;
       'api::contacto.contacto': ApiContactoContacto;
       'api::evento.evento': ApiEventoEvento;
       'api::local.local': ApiLocalLocal;

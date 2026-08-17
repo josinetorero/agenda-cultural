@@ -1,0 +1,56 @@
+{
+  "kind": "collectionType",
+  "collectionName": "bilhetes",
+  "info": {
+    "singularName": "bilhete",
+    "pluralName": "bilhetes",
+    "displayName": "Bilhete"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "codigo": {
+      "type": "string",
+      "required": true,
+      "unique": true
+    },
+    "utilizador": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "plugin::users-permissions.user"
+    },
+    "evento": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::evento.evento"
+    },
+    "compra": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::compra.compra",
+      "inversedBy": "bilhetes"
+    },
+    "tipo": {
+      "type": "enumeration",
+      "enum": ["Normal", "VIP", "Premium"],
+      "default": "Normal"
+    },
+    "preco": {
+      "type": "decimal"
+    },
+    "estado": {
+      "type": "enumeration",
+      "enum": ["válido", "cancelado", "utilizado"],
+      "default": "válido",
+      "required": true
+    },
+    "qrCode": {
+      "type": "string"
+    },
+    "dataCompra": {
+      "type": "datetime"
+    }
+  }
+}

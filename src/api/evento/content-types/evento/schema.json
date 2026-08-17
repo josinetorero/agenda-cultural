@@ -27,6 +27,14 @@
     "preco": {
       "type": "decimal"
     },
+    "capacidade": {
+      "type": "integer",
+      "min": 0
+    },
+    "assentosDisponiveis": {
+      "type": "integer",
+      "min": 0
+    },
     "imagem": {
       "type": "media",
       "multiple": false,
