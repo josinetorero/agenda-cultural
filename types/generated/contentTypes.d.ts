@@ -472,6 +472,37 @@ export interface ApiCategoriaCategoria extends Struct.CollectionTypeSchema {
   };
 }
 
+export interface ApiContactoOrganizadorContactoOrganizador
+  extends Struct.CollectionTypeSchema {
+  collectionName: 'contacto_organizadors';
+  info: {
+    displayName: 'Contacto-Organizador';
+    pluralName: 'contacto-organizadors';
+    singularName: 'contacto-organizador';
+  };
+  options: {
+    draftAndPublish: true;
+  };
+  attributes: {
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    email: Schema.Attribute.Email;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::contacto-organizador.contacto-organizador'
+    > &
+      Schema.Attribute.Private;
+    mensagem: Schema.Attribute.Text;
+    nome: Schema.Attribute.String;
+    publishedAt: Schema.Attribute.DateTime;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+  };
+}
+
 export interface ApiContactoContacto extends Struct.CollectionTypeSchema {
   collectionName: 'contactos';
   info: {
@@ -1147,6 +1178,7 @@ declare module '@strapi/strapi' {
       'admin::transfer-token-permission': AdminTransferTokenPermission;
       'admin::user': AdminUser;
       'api::categoria.categoria': ApiCategoriaCategoria;
+      'api::contacto-organizador.contacto-organizador': ApiContactoOrganizadorContactoOrganizador;
       'api::contacto.contacto': ApiContactoContacto;
       'api::evento.evento': ApiEventoEvento;
       'api::local.local': ApiLocalLocal;
