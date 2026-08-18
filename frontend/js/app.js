@@ -437,6 +437,8 @@ function renderDetail() {
                 submitBtn.disabled = true;
                 submitBtn.textContent = "A enviar...";
 
+                const organizerEmail = "organizador@cultagenda.co.mz";
+
                 try {
                     const response = await fetch("http://localhost:1337/api/organizer-contacts", {
                         method: "POST",
@@ -453,7 +455,7 @@ function renderDetail() {
                     });
 
                     if (response.ok) {
-                        resultado.textContent = "✅ Mensagem enviada com sucesso! O organizador será notificado.";
+                        resultado.textContent = `✅ Mensagem enviada com sucesso para ${organizerEmail}! O organizador será notificado.`;
                         resultado.style.color = "#69db7c";
                         form.reset();
                     } else {

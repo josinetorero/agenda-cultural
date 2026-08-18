@@ -1,6 +1,7 @@
 const contactForm = document.getElementById("contactForm");
 const resultado = document.getElementById("resultado");
 const submitButton = document.getElementById("submitButton");
+const agendaCulturalEmail = "agenda@cultagenda.co.mz";
 
 if (!contactForm || !resultado || !submitButton) {
   console.warn("Formulário de contacto não encontrado nesta página.");
@@ -40,7 +41,7 @@ if (!contactForm || !resultado || !submitButton) {
       });
 
       if (resposta.ok) {
-        resultado.textContent = "Mensagem enviada com sucesso! Obrigado pelo contacto.";
+        resultado.textContent = `Mensagem enviada com sucesso para ${agendaCulturalEmail}. Obrigado pelo contacto.`;
         contactForm.reset();
       } else {
         const erro = await resposta.json();
